@@ -39,6 +39,34 @@ O projeto começou como uma atividade acadêmica e foi expandido para explorar b
 - Dashboard interativo
 - Experimento de previsão de demanda
 
+## 📸 Demonstração do Projeto
+
+### Dashboard Gerencial
+
+Painel interativo desenvolvido com Streamlit e Pandas,
+apresentando indicadores financeiros, filtros e análises
+das locações.
+
+![Dashboard Gerencial](assets/screenshots/04-dashboard.png)
+
+### Experimento de Machine Learning
+
+Comparação entre os valores observados, as previsões do
+Random Forest e um modelo de referência simples.
+
+O experimento utiliza dados sintéticos e não representa
+uma previsão comercial validada.
+
+![Machine Learning](assets/screenshots/05-machine-learning.png)
+
+### Outras evidências de funcionamento
+
+- [Menu principal da aplicação](assets/screenshots/01-menu-principal.png)
+- [Locação e cálculos financeiros](assets/screenshots/02-locacao.png)
+- [Comprovante gerado em PDF](assets/screenshots/03-comprovante-pdf.png)
+- [14 testes automatizados aprovados](assets/screenshots/06-testes.png)
+
+
 ### Regras de desconto
 
 | Duração | Desconto |
