@@ -57,7 +57,9 @@ Random Forest e um modelo de referência simples.
 O experimento utiliza dados sintéticos e não representa
 uma previsão comercial validada.
 
-![Machine Learning](assets/screenshots/05-machine-learning.png)
+
+![Machine Learning](assets/screenshots/05-Machine-Learning.png)
+
 
 ### Outras evidências de funcionamento
 
