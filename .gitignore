@@ -1,0 +1,35 @@
+
+# AMBIENTE VIRTUAL
+.venv/
+venv/
+
+# ARQUIVOS TEMPORÁRIOS DO PYTHON
+__pycache__/
+*.pyc
+*.pyo
+
+# BANCO DE DADOS LOCAL
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# ARQUIVOS GERADOS PELA LOCADORA
+comprovantes/
+relatorios/
+
+# INFORMAÇÕES PRIVADAS
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# ARQUIVOS TEMPORÁRIOS
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.DS_Store
