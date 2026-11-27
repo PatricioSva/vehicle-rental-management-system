@@ -1,180 +1,215 @@
 
-# 🚗 Sistema de Locadora de Veículos
+# Vehicle Rental Management System
 
-Projeto Integrador desenvolvido para a disciplina de Introdução à Programação do curso de Ciência da Computação da UNIESP.
+**Python | SQLite | Data Analytics | Machine Learning**
 
-**Desenvolvedor:** Alysson Henrique Patrício da Silva
+An academic software development project created as part
+of the Computer Science program at UNIESP.
 
-## 📌 Sobre o projeto
+Originally designed as a vehicle rental management system,
+the project was expanded to explore database persistence,
+business automation, document generation, data analytics,
+interactive dashboards, and Machine Learning.
 
-O objetivo é desenvolver um sistema de gerenciamento de locações de veículos utilizando Python.
+## Project Objectives
 
-O projeto começou como uma atividade acadêmica e foi expandido para explorar banco de dados, geração de documentos, análise de dados, dashboards e Machine Learning.
+- Develop a functional vehicle rental management system.
+- Apply programming and software engineering fundamentals.
+- Implement relational database persistence.
+- Automate document generation and data exports.
+- Explore business analytics and predictive modeling.
 
-## 🛠️ Tecnologias utilizadas
+## Technology Stack
 
-- Python — Lógica e regras de negócio
-- SQLite — Persistência dos dados
-- ReportLab — Geração de comprovantes PDF
-- CSV — Exportação de registros
-- Pandas e NumPy — Tratamento e análise de dados
-- Streamlit — Dashboard interativo
-- Scikit-learn — Experimento de Machine Learning
-- Matplotlib — Visualizações nos notebooks
-- Git — Controle de versão
-
-## ✅ Funcionalidades
-
-- Cadastro de veículos, clientes e colaboradores
-- Consulta de veículos disponíveis
-- Registro de locações
-- Seguro de 25% sobre o aluguel
-- Descontos por duração da locação
-- Geração de comprovantes
-- Controle de devoluções
-- Armazenamento em SQLite
-- Relatórios gerenciais
-- Exportação PDF e CSV
-- Análise de dados com Pandas
-- Dashboard interativo
-- Experimento de previsão de demanda
-
-## 📸 Demonstração do Projeto
-
-### Dashboard Gerencial
-
-Painel interativo desenvolvido com Streamlit e Pandas,
-apresentando indicadores financeiros, filtros e análises
-das locações.
-
-![Dashboard Gerencial](assets/screenshots/04-dashboard.png)
-
-### Experimento de Machine Learning
-
-Comparação entre os valores observados, as previsões do
-Random Forest e um modelo de referência simples.
-
-O experimento utiliza dados sintéticos e não representa
-uma previsão comercial validada.
-
-
-![Machine Learning](assets/screenshots/05-Machine-Learning.png)
-
-
-### Outras evidências de funcionamento
-
-- [Menu principal da aplicação](assets/screenshots/01-menu-principal.png)
-- [Locação e cálculos financeiros](assets/screenshots/02-locacao.png)
-- [Comprovante gerado em PDF](assets/screenshots/03-comprovante-pdf.png)
-- [14 testes automatizados aprovados](assets/screenshots/06-testes.png)
-
-
-### Regras de desconto
-
-| Duração | Desconto |
+| Technology | Application |
 |---|---|
-| Até 5 dias | 0% |
-| 6 a 15 dias | 5% |
-| 16 a 30 dias | 10% |
-| Acima de 30 dias | 20% |
+| Python | Application logic and business rules |
+| SQLite | Relational database persistence |
+| ReportLab | PDF receipt generation |
+| CSV | Structured data export |
+| Pandas | Data processing and analytics |
+| NumPy | Numerical computations |
+| Streamlit | Interactive dashboard |
+| Scikit-learn | Machine Learning experiment |
+| Matplotlib | Data visualization |
+| Git | Version control |
 
-A aplicação permite configurar se o desconto incide sobre o aluguel ou sobre o total com seguro.
+## Core Features
 
-## 📂 Organização do código
+- Vehicle registration and availability management.
+- Customer and employee registration.
+- Rental registration and pricing calculations.
+- Optional insurance and rental discounts.
+- Vehicle return management.
+- SQLite database persistence.
+- Automated PDF receipt generation.
+- CSV export and management reports.
+- Exploratory data analysis.
+- Interactive Streamlit dashboard.
+- Experimental rental demand forecasting.
 
-- `main.py`: inicialização da aplicação
-- `portfolio.py`: menu principal
-- `funcoes.py`: regras de negócio
-- `armazenamento.py`: integração com SQLite
-- `comprovante_pdf.py`: geração de PDF
-- `exportacao_csv.py`: exportação CSV
-- `analise_dados.py`: indicadores com Pandas
-- `ml_demanda.py`: experimento preditivo
-- `dashboard.py`: dashboard Streamlit
-- `tests/`: testes automatizados
-- `notebooks/`: análises no Google Colab
-- `planilhas/`: planilha demonstrativa
+## Business Rules
 
-## 💻 Como executar
+Insurance is calculated at 25% of the rental price
+when selected.
 
-### 1. Criar o ambiente virtual
+### Rental Discounts
+
+| Rental Duration | Discount |
+|---|---:|
+| Up to 5 days | 0% |
+| 6 to 15 days | 5% |
+| 16 to 30 days | 10% |
+| More than 30 days | 20% |
+
+The application allows configuration of whether the
+discount applies to the rental price or to the total
+including insurance.
+
+## Project Demonstration
+
+### Management Dashboard
+
+Interactive dashboard developed with Streamlit and Pandas,
+providing financial indicators, filters, and rental analytics.
+
+![Management Dashboard](assets/screenshots/04-dashboard.png)
+
+### Machine Learning Experiment
+
+Comparison between observed values, Random Forest predictions,
+and a simple baseline model.
+
+![Machine Learning Experiment](assets/screenshots/05-Machine-Learning.png)
+
+The experiment uses synthetic data and does not represent
+a commercially validated forecasting system.
+
+### Additional Demonstrations
+
+- [Application Main Menu](assets/screenshots/01-menu-principal.png)
+- [Rental and Pricing Calculations](assets/screenshots/02-locacao.png)
+- [Generated PDF Receipt](assets/screenshots/03-comprovante-pdf.png)
+- [14 Automated Tests Passed](assets/screenshots/06-testes.png)
+
+These screenshots document the original Portuguese version.
+
+## Repository Structure
+
+```text
+main.py
+portfolio.py
+funcoes.py
+armazenamento.py
+comprovante_pdf.py
+exportacao_csv.py
+analise_dados.py
+ml_demanda.py
+dashboard.py
+tests/
+notebooks/
+planilhas/
+assets/
+requirements.txt
+README.md
+```
+
+## Getting Started
+
+### Create a Virtual Environment
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-### 2. Instalar as dependências
+### Install Dependencies
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-### 3. Iniciar a locadora
+### Run the Application
 
 ```bash
 python main.py
 ```
 
-### 4. Abrir o dashboard
-
-Em outro terminal:
+### Launch the Dashboard
 
 ```bash
 python -m streamlit run dashboard.py
 ```
 
-Para visualizar os indicadores operacionais, primeiro exporte as locações em CSV pelo menu principal.
+Export rental records to CSV through the main application
+before accessing the operational dashboard.
 
-### 5. Executar os testes
+### Run Automated Tests
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-## 📊 Análise de dados
+## Data Analytics
 
-O módulo Pandas calcula:
+The analytics module uses Pandas to calculate:
 
-- Quantidade de locações
-- Valores contratados
-- Seguros e descontos
-- Duração média dos contratos
-- Ranking de modelos
-- Indicadores mensais
+- Total rental transactions.
+- Contracted rental values.
+- Insurance and discount amounts.
+- Average rental duration.
+- Vehicle model rankings.
+- Monthly performance indicators.
 
-Os valores contratados não representam necessariamente pagamentos recebidos.
+Contracted values do not necessarily represent
+payments received.
 
-## 🤖 Machine Learning
+## Machine Learning
 
-Foi desenvolvido um experimento de previsão mensal de locações utilizando Random Forest Regressor.
+An educational monthly rental demand forecasting
+experiment was developed using Random Forest Regressor.
 
-O modelo utiliza informações de meses anteriores, médias móveis e tendências.
+The model explores historical observations, moving
+averages, and trend-related features.
 
-As previsões são avaliadas pelo Erro Absoluto Médio (MAE) e comparadas com uma referência simples.
+Predictions are evaluated using Mean Absolute Error (MAE)
+and compared against a simple baseline model.
 
-**Importante:** a demonstração utiliza dados sintéticos. Seus resultados não constituem previsões comerciais validadas.
+All demonstration data is synthetic. The experiment
+does not establish real-world predictive performance.
 
-## 🔒 Privacidade
+## Privacy
 
-O banco de dados local, os comprovantes e os relatórios operacionais não são publicados no repositório.
+Local databases, customer receipts, and operational
+reports are excluded from the public repository.
 
-Os dados disponibilizados para demonstração são fictícios.
+Demonstration datasets are fictional.
 
-## 📚 Contexto acadêmico
+## Academic Context
 
-Este projeto foi desenvolvido como parte da minha formação em Ciência da Computação.
+This individual project was developed as part of the
+Introduction to Programming course within the Computer
+Science program at UNIESP.
 
-Seu objetivo é demonstrar a aplicação prática de conceitos de programação, estruturas de dados, persistência, modularização e análise de informações.
+It demonstrates the practical integration of programming,
+data structures, database management, modular software
+design, and data analysis.
 
-## ⚠️ Limitações
+## Limitations
 
-Esta é uma aplicação educacional e de portfólio, não um sistema comercial de locação pronto para produção.
+- Educational application, not production-ready software.
+- Synthetic data used in the forecasting experiment.
+- Further validation is required before operational use.
+- Real-world forecasting requires representative
+  historical data and additional model evaluation.
 
-O experimento de Machine Learning necessita de histórico real e validações adicionais antes de qualquer uso operacional.
-
-## 👨‍💻 Autor
+## Author
 
 **Alysson Henrique Patrício da Silva**
 
-Estudante de Ciência da Computação — UNIESP
+Computer Science Student | Academic Teaching Assistant
+
+Machine Learning · Artificial Intelligence · Applied Mathematics
+
+[GitHub](https://github.com/PatricioSva) |
+[LinkedIn](https://www.linkedin.com/in/alysson-henrique-patrício-da-silva-596657449/)
