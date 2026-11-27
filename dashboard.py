@@ -20,38 +20,38 @@ from decimal import Decimal
 import pandas as pd
 import streamlit as st
 
-from analise_dados import carregar_dados
-from funcoes import formatar_moeda
+from data_analysis import load_data
+from rental_service import format_currency
 
 
 # ==================================================
 # 1. CONFIGURAÇÃO
 # ==================================================
 
-PASTA_PROJETO = Path(__file__).resolve().parent
-PASTA_RELATORIOS = PASTA_PROJETO / "relatorios"
-ARQUIVO_CSV = PASTA_RELATORIOS / "locacoes.csv"
+PROJECT_DIR = Path(__file__).resolve().parent
+REPORTS_DIR = PROJECT_DIR / "relatorios"
+CSV_FILE = REPORTS_DIR / "rentals.csv"
 
 st.set_page_config(
-    page_title="Locadora | Dashboard",
+    page_title="Vehicle Rental | Dashboard",
     page_icon="🚗",
     layout="wide"
 )
 
 
-def moeda(valor):
-    return formatar_moeda(Decimal(str(valor)))
+def currency(value):
+    return format_currency(Decimal(str(value)))
 
 
 # ==================================================
 # 2. CABEÇALHO
 # ==================================================
 
-st.title("🚗 Locadora de Veículos")
-st.subheader("Painel Gerencial")
+st.title("🚗 Vehicle Rental Management")
+st.subheader("Management Dashboard")
 
 st.caption(
-    "Projeto Integrador — Ciência da Computação | UNIESP"
+    "Academic Project | Computer Science | UNIESP"
 )
 
 st.divider()
@@ -61,34 +61,34 @@ st.divider()
 # 3. CARREGAMENTO DOS DADOS
 # ==================================================
 
-if not ARQUIVO_CSV.exists():
+if not CSV_FILE.exists():
 
     st.warning(
-        "Nenhum relatório de locações foi encontrado."
+        "No rental report was found."
     )
 
     st.info(
-        "Execute o sistema principal e utilize a opção "
-        "12 ou 13 para gerar os arquivos CSV."
+        "Run the main application and select option "
+        "12 or 13 to generate CSV files."
     )
 
     st.stop()
 
 
 try:
-    dados = carregar_dados(ARQUIVO_CSV)
+    data = load_data(CSV_FILE)
 
-except (ValueError, OSError, pd.errors.ParserError) as erro:
+except (ValueError, OSError, pd.errors.ParserError) as error:
 
-    st.error(f"Não foi possível carregar os dados: {erro}")
+    st.error(f"Unable to load data: {error}")
     st.stop()
 
 
-if dados.empty:
+if data.empty:
 
     st.info(
-        "O arquivo existe, mas ainda não há locações "
-        "registradas para analisar."
+        "The file exists, but there are no rental records "
+        "available for analysis."
     )
 
     st.stop()
@@ -98,44 +98,44 @@ if dados.empty:
 # 4. FILTROS INTERATIVOS
 # ==================================================
 
-st.sidebar.header("Filtros")
+st.sidebar.header("Filters")
 
-marcas = sorted(dados["marca"].dropna().unique().tolist())
+brands = sorted(data["brand"].dropna().unique().tolist())
 
-marca_selecionada = st.sidebar.selectbox(
-    "Marca",
-    ["Todas"] + marcas
+selected_brand = st.sidebar.selectbox(
+    "Brand",
+    ["All"] + brands
 )
 
-dados_filtrados = dados.copy()
+filtered_data = data.copy()
 
-if marca_selecionada != "Todas":
-    dados_filtrados = dados_filtrados[
-        dados_filtrados["marca"] == marca_selecionada
+if selected_brand != "All":
+    filtered_data = filtered_data[
+        filtered_data["brand"] == selected_brand
     ]
 
-modelos = sorted(
-    dados_filtrados["modelo"].dropna().unique().tolist()
+models = sorted(
+    filtered_data["model"].dropna().unique().tolist()
 )
 
-modelo_selecionado = st.sidebar.selectbox(
-    "Modelo",
-    ["Todos"] + modelos
+selected_model = st.sidebar.selectbox(
+    "Model",
+    ["All"] + models
 )
 
-if modelo_selecionado != "Todos":
-    dados_filtrados = dados_filtrados[
-        dados_filtrados["modelo"] == modelo_selecionado
+if selected_model != "All":
+    filtered_data = filtered_data[
+        filtered_data["model"] == selected_model
     ]
 
-situacao_selecionada = st.sidebar.selectbox(
-    "Situação",
-    ["Todas", "ativa", "devolvida"]
+selected_status = st.sidebar.selectbox(
+    "Status",
+    ["All", "active", "returned"]
 )
 
-if situacao_selecionada != "Todas":
-    dados_filtrados = dados_filtrados[
-        dados_filtrados["situacao"] == situacao_selecionada
+if selected_status != "All":
+    filtered_data = filtered_data[
+        filtered_data["status"] == selected_status
     ]
 
 
@@ -143,52 +143,52 @@ if situacao_selecionada != "Todas":
 # 5. INDICADORES GERAIS
 # ==================================================
 
-st.header("Indicadores Gerais")
+st.header("Key Performance Indicators")
 
-total_locacoes = len(dados_filtrados)
+total_rentals = len(filtered_data)
 
-valor_contratado = dados_filtrados["total_final"].sum()
+contracted_amount = filtered_data["final_amount"].sum()
 
-total_seguros = dados_filtrados["seguro"].sum()
+total_insurance = filtered_data["insurance_amount"].sum()
 
-total_descontos = dados_filtrados["desconto_valor"].sum()
+total_discounts = filtered_data["discount_amount"].sum()
 
-media_dias = (
-    dados_filtrados["dias"].mean()
-    if total_locacoes > 0
+average_days = (
+    filtered_data["days"].mean()
+    if total_rentals > 0
     else 0
 )
 
 col1, col2, col3, col4 = st.columns(4)
 
 col1.metric(
-    "Locações",
-    total_locacoes
+    "Rentals",
+    total_rentals
 )
 
 col2.metric(
-    "Valor contratado",
-    moeda(valor_contratado)
+    "Contracted Amount",
+    currency(contracted_amount)
 )
 
 col3.metric(
-    "Total de seguros",
-    moeda(total_seguros)
+    "Total Insurance",
+    currency(total_insurance)
 )
 
 col4.metric(
-    "Total de descontos",
-    moeda(total_descontos)
+    "Total Discounts",
+    currency(total_discounts)
 )
 
 st.metric(
-    "Duração média das locações",
-    f"{media_dias:.1f} dias"
+    "Average Rental Duration",
+    f"{average_days:.1f} days"
 )
 
 st.caption(
-    "Valores contratados não representam "
-    "necessariamente pagamentos recebidos."
+    "Contracted amounts do not necessarily "
+    "represent payments received."
 )
 
 st.divider()
@@ -198,34 +198,34 @@ st.divider()
 # 6. RANKING DOS VEÍCULOS
 # ==================================================
 
-st.header("Ranking dos Modelos")
+st.header("Vehicle Model Rankings")
 
-if not dados_filtrados.empty:
+if not filtered_data.empty:
 
-    ranking = dados_filtrados.groupby(
-        ["marca", "modelo"],
+    ranking = filtered_data.groupby(
+        ["brand", "model"],
         as_index=False
     ).agg(
-        locacoes=("codigo", "count"),
-        valor_contratado=("total_final", "sum")
+        rentals=("rental_id", "count"),
+        contracted_amount=("final_amount", "sum")
     )
 
     ranking = ranking.sort_values(
-        "locacoes",
+        "rentals",
         ascending=False
     )
 
-    ranking["veiculo"] = (
-        ranking["marca"] + " " + ranking["modelo"]
+    ranking["vehicle"] = (
+        ranking["brand"] + " " + ranking["model"]
     )
 
     st.bar_chart(
-        ranking.set_index("veiculo")["locacoes"]
+        ranking.set_index("vehicle")["rentals"]
     )
 
     st.dataframe(
         ranking[
-            ["marca", "modelo", "locacoes", "valor_contratado"]
+            ["brand", "model", "rentals", "contracted_amount"]
         ],
         hide_index=True,
         use_container_width=True
@@ -235,7 +235,7 @@ else:
     ranking = pd.DataFrame()
 
     st.info(
-        "Nenhuma locação corresponde aos filtros selecionados."
+        "No rentals match the selected filters."
     )
 
 st.divider()
@@ -245,55 +245,55 @@ st.divider()
 # 7. EVOLUÇÃO MENSAL
 # ==================================================
 
-st.header("Evolução Mensal")
+st.header("Monthly Trends")
 
-dados_mensais = dados_filtrados.dropna(
-    subset=["data_locacao"]
+monthly_data = filtered_data.dropna(
+    subset=["rental_date"]
 ).copy()
 
-if not dados_mensais.empty:
+if not monthly_data.empty:
 
-    dados_mensais["mes"] = (
-        dados_mensais["data_locacao"]
+    monthly_data["month"] = (
+        monthly_data["rental_date"]
         .dt.to_period("M")
         .dt.to_timestamp()
     )
 
-    resumo_mensal = dados_mensais.groupby(
-        "mes",
+    monthly_summary = monthly_data.groupby(
+        "month",
         as_index=False
     ).agg(
-        locacoes=("codigo", "count"),
-        valor_contratado=("total_final", "sum")
+        rentals=("rental_id", "count"),
+        contracted_amount=("final_amount", "sum")
     )
 
-    esquerda, direita = st.columns(2)
+    left, right = st.columns(2)
 
-    with esquerda:
+    with left:
 
-        st.subheader("Quantidade de locações")
+        st.subheader("Number of Rentals")
 
         st.line_chart(
-            resumo_mensal.set_index("mes")["locacoes"]
+            monthly_summary.set_index("month")["rentals"]
         )
 
-    with direita:
+    with right:
 
-        st.subheader("Valor contratado por mês")
+        st.subheader("Monthly Contracted Amount")
 
         st.line_chart(
-            resumo_mensal.set_index("mes")["valor_contratado"]
+            monthly_summary.set_index("month")["contracted_amount"]
         )
 
     st.caption(
-        "Os gráficos apresentam meses com registros. "
-        "Meses ausentes não são automaticamente considerados zero."
+        "Charts display months with recorded transactions. "
+        "Missing months are not automatically treated as zero."
     )
 
 else:
 
     st.info(
-        "Não existem datas válidas para análise mensal."
+        "No valid dates available for monthly analysis."
     )
 
 st.divider()
@@ -303,20 +303,20 @@ st.divider()
 # 8. SITUAÇÃO DAS LOCAÇÕES
 # ==================================================
 
-st.header("Situação dos Contratos")
+st.header("Rental Contract Status")
 
-situacoes = (
-    dados_filtrados["situacao"]
+statuses = (
+    filtered_data["status"]
     .value_counts()
 )
 
-if not situacoes.empty:
+if not statuses.empty:
 
-    st.bar_chart(situacoes)
+    st.bar_chart(statuses)
 
 else:
 
-    st.info("Nenhum contrato para apresentar.")
+    st.info("No rental contracts to display.")
 
 
 # ==================================================
@@ -324,87 +324,87 @@ else:
 # ==================================================
 
 st.divider()
-st.header("Experimento de Machine Learning")
+st.header("Machine Learning Experiment")
 
-arquivos_ml = sorted(
-    PASTA_RELATORIOS.glob("experimento_ml_*.csv")
+ml_files = sorted(
+    REPORTS_DIR.glob("ml_experiment_*.csv")
 )
 
-if arquivos_ml:
+if ml_files:
 
-    arquivo_escolhido = st.selectbox(
-        "Selecione um experimento",
-        arquivos_ml,
-        format_func=lambda caminho: caminho.stem
+    selected_file = st.selectbox(
+        "Select an experiment",
+        ml_files,
+        format_func=lambda path: path.stem
     )
 
     try:
-        previsoes = pd.read_csv(
-            arquivo_escolhido,
+        predictions = pd.read_csv(
+            selected_file,
             sep=";",
             encoding="utf-8-sig"
         )
 
-        colunas_ml = [
-            "mes",
-            "observado",
-            "previsao_ml",
-            "previsao_referencia"
+        ml_columns = [
+            "month",
+            "actual",
+            "ml_prediction",
+            "baseline_prediction"
         ]
 
-        if not set(colunas_ml).issubset(previsoes.columns):
+        if not set(ml_columns).issubset(predictions.columns):
             st.warning(
-                "O arquivo não possui as colunas esperadas."
+                "The file is missing expected columns."
             )
 
         else:
-            for coluna in colunas_ml[1:]:
-                previsoes[coluna] = pd.to_numeric(
-                    previsoes[coluna],
+            for column in ml_columns[1:]:
+                predictions[column] = pd.to_numeric(
+                    predictions[column],
                     errors="coerce"
                 )
 
-            previsoes = (
-                previsoes.dropna(subset=colunas_ml)
-                .sort_values("mes")
+            predictions = (
+                predictions.dropna(subset=ml_columns)
+                .sort_values("month")
             )
 
-            if not previsoes.empty:
+            if not predictions.empty:
 
                 st.line_chart(
-                    previsoes.set_index("mes")[
+                    predictions.set_index("month")[
                         [
-                            "observado",
-                            "previsao_ml",
-                            "previsao_referencia"
+                            "actual",
+                            "ml_prediction",
+                            "baseline_prediction"
                         ]
                     ]
                 )
 
                 st.dataframe(
-                    previsoes,
+                    predictions,
                     hide_index=True,
                     use_container_width=True
                 )
 
             else:
                 st.warning(
-                    "Não existem previsões válidas nesse arquivo."
+                    "No valid predictions in this file."
                 )
 
-    except (ValueError, OSError, pd.errors.ParserError) as erro:
-        st.error(f"Erro ao carregar experimento: {erro}")
+    except (ValueError, OSError, pd.errors.ParserError) as error:
+        st.error(f"Error loading experiment: {error}")
 
 else:
 
     st.info(
-        "Nenhum experimento encontrado. "
-        "Execute a opção 14 no sistema principal."
+        "No experiment found. "
+        "Select option 14 in the main application."
     )
 
 st.caption(
-    "Os experimentos de ML são demonstrativos e "
-    "não constituem previsões comerciais validadas."
+    "ML experiments are educational and "
+    "do not constitute validated commercial forecasts."
 )
 
 
@@ -413,25 +413,25 @@ st.caption(
 # ==================================================
 
 st.divider()
-st.header("Exportar Indicadores")
+st.header("Export Indicators")
 
 if not ranking.empty:
 
-    arquivo_exportacao = ranking.to_csv(
+    export_file = ranking.to_csv(
         sep=";",
         index=False
     ).encode("utf-8-sig")
 
     st.download_button(
-        label="Baixar ranking dos modelos (CSV)",
-        data=arquivo_exportacao,
-        file_name="ranking_modelos.csv",
+        label="Download Model Rankings (CSV)",
+        data=export_file,
+        file_name="model_rankings.csv",
         mime="text/csv"
     )
 
 st.caption(
-    "Este painel apresenta dados agregados e não exibe "
-    "nomes de clientes ou placas dos veículos."
+    "This dashboard displays aggregated data and does not expose "
+    "customer names or vehicle license plates."
 )
 
-st.success("Painel carregado!")
+st.success("Dashboard loaded successfully!")

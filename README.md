@@ -39,7 +39,7 @@ interactive dashboards, and Machine Learning.
 - Vehicle registration and availability management.
 - Customer and employee registration.
 - Rental registration and pricing calculations.
-- Optional insurance and rental discounts.
+- Mandatory insurance and rental discounts.
 - Vehicle return management.
 - SQLite database persistence.
 - Automated PDF receipt generation.
@@ -50,8 +50,7 @@ interactive dashboards, and Machine Learning.
 
 ## Business Rules
 
-Insurance is calculated at 25% of the rental price
-when selected.
+Insurance is calculated at 25% of the rental price.
 
 ### Rental Discounts
 
@@ -98,17 +97,17 @@ These screenshots document the original Portuguese version.
 
 ```text
 main.py
-portfolio.py
-funcoes.py
-armazenamento.py
-comprovante_pdf.py
-exportacao_csv.py
-analise_dados.py
-ml_demanda.py
+menu.py
+rental_service.py
+storage.py
+pdf_receipt.py
+csv_export.py
+data_analysis.py
+demand_forecasting.py
 dashboard.py
 tests/
 notebooks/
-planilhas/
+spreadsheets/
 assets/
 requirements.txt
 README.md
@@ -213,3 +212,64 @@ Machine Learning · Artificial Intelligence · Applied Mathematics
 
 [GitHub](https://github.com/PatricioSva) |
 [LinkedIn](https://www.linkedin.com/in/alysson-henrique-patrício-da-silva-596657449/)
+
+
+## Additional Learning Materials
+
+- [Exploratory Data Analysis Notebook](notebooks/rental_data_analysis.ipynb)
+- [Demand Forecasting Notebook](notebooks/rental_demand_forecasting.ipynb)
+- [Excel Demonstration Dashboard](spreadsheets/Rental_Demand_Dashboard_DEMO.xlsx)
+
+## Machine Learning Reference Results
+
+The main forecasting module was evaluated using
+126 synthetic observations across three vehicle models.
+
+| Vehicle | Random Forest MAE | Baseline MAE | Forecast |
+|---|---:|---:|---:|
+| Fiat Argo | 2.7812 | 4.3333 | 18.49 |
+| Chevrolet Onix | 4.9507 | 3.8333 | 20.58 |
+| Hyundai HB20 | 4.7394 | 2.8333 | 17.03 |
+
+The forecast corresponds to July 2026, following
+the synthetic historical dataset.
+
+Random Forest outperformed the baseline in only
+one of the three experiments.
+
+These results demonstrate the importance of baseline
+comparison and critical model evaluation.
+
+## Development Dependencies
+
+To reproduce notebook validation and workbook processing:
+
+```bash
+python -m pip install -r requirements-dev.txt
+```
+
+## Internationalization
+
+- English application interface and source identifiers.
+- Standardized SQLite schema and CSV exports.
+- English PDF receipts and management reports.
+- Internationalized analytics and forecasting notebooks.
+- English demonstration workbook.
+- Regression and integration testing.
+
+The original Portuguese screenshots document an
+earlier version of the project.
+
+Local databases and generated operational reports
+must remain private.
+
+
+## Internationalized Version
+
+### Application Menu
+
+![English application menu](assets/screenshots/07-menu-english.png)
+
+### Automated Tests
+
+![Automated tests](assets/screenshots/08-unit-tests-english.png)

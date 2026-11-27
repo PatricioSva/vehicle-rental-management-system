@@ -9,8 +9,8 @@ Arquivo: main.py
 Responsabilidade: iniciar o sistema completo.
 """
 
-from portfolio import executar
+from menu import run
 
 
 if __name__ == "__main__":
-    executar()
+    run()
